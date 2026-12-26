@@ -19,16 +19,18 @@ if __name__ == "__main__":
 
     dets    = DetectionAgent(cfg).execute(cleaned)
 
+    classifier = ClassificationAgent(cfg)
     all_metadata, all_crops = [], []
     for d in dets:
         crop = crop_image(cleaned, d['bbox'])
-        meta = ClassificationAgent(cfg).execute(crop)
+        meta = classifier.execute(crop)
         all_crops.append(crop)
         all_metadata.append(meta)
 
+    query_gen = QueryGenAgent(cfg)
     all_queries = []
     for meta, crop in zip(all_metadata, all_crops):
-        queries = QueryGenAgent(cfg).execute(meta, crop)['text_queries']
+        queries = query_gen.execute(meta, crop)['text_queries']
         all_queries.append(queries)
 
     paired = list(zip(all_queries, all_crops))
