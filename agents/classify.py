@@ -125,6 +125,7 @@ class ClassificationAgent:
             'gender':         gender,
             'gender_score':   gender_score,
             'dominant_color': dominant_color,
+            'pattern':        pattern,
             'logo_text':      logo_text
         }
 
